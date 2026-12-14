@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zeotools"
+version = "1.0.0"
+description = "Zeolite structure toolkit: topology identification, ring analysis, tiling units, pore geometry (integrated from zeolite-structure-tools, Tring_symmetry, TilingUnits, StructIO, PoreGeometry, Zeo++)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+dependencies = ["numpy", "pandas", "spglib"]
+
+[project.scripts]
+zeotools = "zeotools.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["zeotools*"]
+
+[tool.setuptools.package-data]
+zeotools = [
+    "data/*.csv",
+    "data/*.json",
+    "ringtable/data/*.json",
+    "bin/zeopp/*",
+]
